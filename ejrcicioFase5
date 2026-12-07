@@ -1,0 +1,33 @@
+def clasificar_compromiso(duracion: int, clics: int) -> str:
+    """Evalúa el nivel de compromiso según la duración y los clics."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def generar_informe(sesiones: list) -> None:
+    """Recorre la matriz de sesiones e imprime el informe de compromiso."""
+    print(f"{'ID Cliente':<15} | {'Clasificación'}")
+    print("-" * 32)
+
+    for sesion in sesiones:
+        id_cliente, duracion, clics = sesion
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<15} | {nivel}")
+
+
+if __name__ == "__main__":
+    # Matriz con formato: [ID del Cliente, Duración (segundos), Número de clics]
+    matriz_sesiones = [
+        ["CLI-001", 240, 12],  # Cumple ambos > 180 y > 8 -> Alto
+        ["CLI-002", 45, 5],  # Duración < 60 -> Bajo
+        ["CLI-003", 120, 6],  # Caso intermedio -> Medio
+        ["CLI-004", 200, 2],  # Clics < 3 -> Bajo
+        ["CLI-005", 180, 9],  # Duración no es estrictamente > 180 -> Medio
+        ["CLI-006", 310, 15],  # Cumple ambos > 180 y > 8 -> Alto
+    ]
+
+    generar_informe(matriz_sesiones)
